@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SafeX Solutions client intake and lead form for web development, UI/UX design and IT consulting inquiries.">
+  <meta name="theme-color" content="#0f172a">
+  <title>SafeX Solutions | Client Intake & Lead Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="form-card" aria-labelledby="pageTitle">
+      <header class="brand-header">
+        <div class="logo-mark" aria-hidden="true">SX</div>
+        <div>
+          <p class="brand-name">SafeX Solutions</p>
+          <p class="brand-tagline">Digital solutions that move your business forward.</p>
+        </div>
+      </header>
+
+      <div class="intro">
+        <p class="eyebrow">CLIENT INTAKE</p>
+        <h1 id="pageTitle">Tell us what you need.</h1>
+        <p class="form-desc">Share a few details and the SafeX team will review your request.</p>
+      </div>
+
+      <div class="progress-wrap" aria-label="Form progress">
+        <div class="progress-topline">
+          <span id="stepLabel">Step 1 of 3</span>
+          <span id="stepPercent">33%</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <ol class="steps" aria-hidden="true">
+          <li class="active" data-step="1">Contact</li>
+          <li data-step="2">Service</li>
+          <li data-step="3">Message</li>
+        </ol>
+      </div>
+
+      <div id="successMessage" class="success-banner" role="status" aria-live="polite" hidden>
+        <strong>Submission received!</strong>
+        <span>Thank you. Your details have been sent to SafeX Solutions.</span>
+      </div>
+
+      <div id="errorMessage" class="submit-error" role="alert" aria-live="assertive" hidden>
+        We could not submit your form right now. Please try again.
+      </div>
+
+      <form id="intakeForm" novalidate>
+        <!-- Honeypot: real users should leave this empty. -->
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <fieldset class="form-step active" data-step="1">
+          <legend class="sr-only">Contact information</legend>
+
+          <div class="form-group" id="group-fullName">
+            <label for="fullName">Full Name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" required aria-describedby="nameError" placeholder="e.g. Ikram Ullah">
+            <span class="error-message" id="nameError" aria-live="assertive"></span>
+          </div>
+
+          <div class="form-group" id="group-email">
+            <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailError" placeholder="e.g. client@safexsolutions.com">
+            <span class="error-message" id="emailError" aria-live="assertive"></span>
+          </div>
+
+          <div class="form-group" id="group-company">
+            <label for="company">Company Name <span class="optional">(Optional)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization" placeholder="e.g. SafeX Solutions">
+          </div>
+        </fieldset>
+
+        <fieldset class="form-step" data-step="2" hidden>
+          <legend class="sr-only">Service interest</legend>
+          <div class="form-group" id="group-service">
+            <label for="service">Service Interested In <span class="required" aria-hidden="true">*</span></label>
+            <select id="service" name="service" required aria-describedby="serviceError">
+              <option value="" selected disabled>Select a service...</option>
+              <option value="Web Development">Web Development</option>
+              <option value="UI/UX Design">UI/UX Design</option>
+              <option value="IT Consulting">IT Consulting</option>
+            </select>
+            <span class="error-message" id="serviceError" aria-live="assertive"></span>
+          </div>
+
+          <div class="service-note">
+            <span aria-hidden="true">✦</span>
+            Choose the capability that best matches your current requirement. You can add more detail on the final step.
+          </div>
+        </fieldset>
+
+        <fieldset class="form-step" data-step="3" hidden>
+          <legend class="sr-only">Project message</legend>
+          <div class="form-group" id="group-message">
+            <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="7" required aria-describedby="messageError" placeholder="Tell us about your requirements, goals, timeline, or budget range..."></textarea>
+            <span class="error-message" id="messageError" aria-live="assertive"></span>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="button secondary" id="backBtn" hidden>Back</button>
+          <button type="button" class="button primary" id="nextBtn">Continue</button>
+          <button type="submit" class="button primary" id="submitBtn" hidden>Send Request</button>
+        </div>
+
+        <p class="privacy-note">Your information is used only to review and respond to your inquiry.</p>
+      </form>
+    </section>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
